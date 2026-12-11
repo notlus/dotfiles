@@ -7,13 +7,38 @@ return {
         {
             "saghen/blink.compat",
             version = "*",
-            lazy = true,
-            opts = {},
+            opts = {
+                impersonate_nvim_cmp = true,
+            },
+        },
+        {
+            "supermaven-inc/supermaven-nvim",
+            cmd = { "SupermavenUseFree", "SupermavenUsePro", "SupermavenLogout" },
+            opts = {
+                log_level = "warn",
+                disable_inline_completion = false,
+                disable_keymaps = true,
+                keymaps = {
+                    accept_suggestion = nil,
+                },
+            },
+            config = function(_, opts)
+                require("supermaven-nvim").setup(opts)
+                local suggestion = require("supermaven-nvim.completion_preview")
+                suggestion.suggestion_group = "SupermavenSuggestion"
+                vim.keymap.set("i", "<C-l>", suggestion.on_accept_suggestion, { desc = "Accept suggestion (Supermaven)" })
+                vim.keymap.set("i", "<C-j>", suggestion.on_accept_suggestion_word, { desc = "Accept word (Supermaven)" })
+                vim.keymap.set("i", "<C-]>", suggestion.on_dispose_inlay, { desc = "Clear suggestion (Supermaven)" })
+                vim.api.nvim_create_autocmd("VimLeavePre", {
+                    callback = function()
+                        pcall(require("supermaven-nvim.api").stop)
+                    end,
+                })
+            end,
         },
         "nvim-lua/plenary.nvim",
     },
     version = "1.*",
-    event = "InsertEnter",
     opts = {
         -- 'default' for mappings similar to built-in completion
         -- 'super-tab' for mappings similar to vscode (tab to accept, arrow keys to navigate)
@@ -52,15 +77,18 @@ return {
             per_filetype = {
                 codecompanion = { "codecompanion" },
             },
-            min_keyword_length = 3,
             providers = {
                 lsp = {
                     score_offset = 2,
+                },
+                buffer = {
+                    min_keyword_length = 3,
                 },
                 supermaven = {
                     enabled = true,
                     name = "supermaven",
                     module = "blink.compat.source",
+                    kind = "Supermaven",
                     score_offset = 100,
                     async = true,
                 },

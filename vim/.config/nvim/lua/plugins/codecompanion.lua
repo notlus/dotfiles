@@ -21,6 +21,18 @@ end
 local adapter = profile.adapter
 local model = profile.model
 local config_home = vim.env.XDG_CONFIG_HOME or (vim.env.HOME .. "/.config")
+local cursor_rules_patterns = { "*.mdc", "*.md" }
+local home_cursor_rules = vim.fs.joinpath(vim.env.HOME, ".cursor/rules")
+
+local function cursor_rules_autoload_groups()
+    local groups = { "default" }
+    if vim.fn.isdirectory(".cursor/rules") == 1 then
+        table.insert(groups, "cursor_rules")
+    elseif vim.fn.isdirectory(home_cursor_rules) == 1 then
+        table.insert(groups, "cursor_rules_home")
+    end
+    return groups
+end
 
 local function read_prompt_file(path, fallback)
     local f = io.open(vim.fn.expand(path), "r")
@@ -281,12 +293,26 @@ return {
             default = {
                 description = "DEC-M",
                 files = {
-                    ".cursorrules",
-                    "AGENT.md",
                     "AGENTS.md",
-                    config_home .. "/swift-rules.md",
                 },
                 is_preset = true,
+            },
+            cursor_rules = {
+                description = "Project Cursor rules",
+                files = {
+                    { path = ".cursor/rules", files = cursor_rules_patterns },
+                },
+            },
+            cursor_rules_home = {
+                description = "Home Cursor rules",
+                files = {
+                    { path = home_cursor_rules, files = cursor_rules_patterns },
+                },
+            },
+            opts = {
+                chat = {
+                    autoload = cursor_rules_autoload_groups,
+                },
             },
         },
     },
