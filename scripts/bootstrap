@@ -79,6 +79,9 @@ link "$DOTFILES_ROOT/zed/.config/zed/tasks.json" "$HOME/.config/zed/tasks.json"
 unlink_dir "$DOTFILES_ROOT/herdr/.config/herdr" "$HOME/.config/herdr"
 link "$DOTFILES_ROOT/herdr/.config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 
+# Rex (app state in ~/Library/Application Support stays local)
+link "$DOTFILES_ROOT/rex/.config/rex/init.lua" "$HOME/.config/rex/init.lua"
+
 # Cursor
 link "$DOTFILES_ROOT/config/.config/swift-rules.md" "$HOME/.cursor/rules/swift-rules.md"
 
