@@ -13,6 +13,7 @@ Personal development environment for macOS, optimized for Swift/Xcode developmen
 | [starship](starship/) | Starship prompt (Tokyo Night theme) |
 | [WezTerm](wezterm/) | GPU-accelerated terminal with smart pane splitting |
 | [Ghostty](ghostty/) | Terminal emulator (Tokyo Night Moon theme) |
+| [Rex](rex/) | Terminal multiplexer with persistent sessions (tmux-style `ctrl+a` bindings) |
 
 ### Neovim
 
