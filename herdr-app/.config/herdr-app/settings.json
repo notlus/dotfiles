@@ -7,5 +7,6 @@
   "font_ligatures": false,
   "minimum_contrast": 1,
   "font_size": 11,
-  "font": "SF Mono"
+  "font": "SF Mono",
+  "updates": "notify"
 }
