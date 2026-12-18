@@ -9,4 +9,10 @@ Output requirements:
 - Keep the subject concise and imperative
 - Add a short body only when needed to clarify intent
 - Use backticks around code symbols and type names
+- Omit trailers such as `Co-authored-by:` and tool attribution footers
 - Do not append follow-up questions or calls to action
+
+When explicitly asked to commit:
+- After committing, run `git log -1 --format=%B` to check the saved message
+- If a trailer or tool attribution footer was inserted, remove it with
+  `git commit --amend --only` and verify the saved message again
